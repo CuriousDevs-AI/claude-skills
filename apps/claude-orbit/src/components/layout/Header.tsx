@@ -12,6 +12,7 @@ export function Header() {
     inspectorCollapsed, toggleInspector,
     claudeDetected, claudeVersion,
     searchQuery, setSearchQuery,
+    workspacePath, gitBranch, agents,
   } = useAppStore();
   const { openSettings } = useSettingsStore();
 
@@ -33,12 +34,12 @@ export function Header() {
 
       <div className="flex items-center gap-1.5 ml-4" style={{ color: 'var(--co-text-muted)' }}>
         <Folder size={13} />
-        <span className="text-xs truncate max-w-40">~/workspace</span>
+        <span className="text-xs truncate max-w-40">{workspacePath}</span>
       </div>
 
       <div className="flex items-center gap-1.5" style={{ color: 'var(--co-text-muted)' }}>
         <GitBranch size={13} />
-        <span className="text-xs">main</span>
+        <span className="text-xs">{gitBranch}</span>
       </div>
 
       <div className="flex-1" />
@@ -54,9 +55,16 @@ export function Header() {
         />
       </div>
 
+      {agents.length > 0 && (
+        <div className="no-drag flex items-center gap-1.5 text-xs" style={{ color: 'var(--co-accent)' }}>
+          <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: 'var(--co-accent)' }} />
+          <span>{agents.length} agent{agents.length !== 1 ? 's' : ''}</span>
+        </div>
+      )}
+
       <div className="no-drag flex items-center gap-1.5 text-xs" style={{ color: claudeDetected ? 'var(--co-success)' : 'var(--co-error)' }}>
         {claudeDetected ? <Wifi size={13} /> : <WifiOff size={13} />}
-        <span>{claudeDetected ? claudeVersion : 'Not Connected'}</span>
+        <span>{claudeDetected ? (claudeVersion || 'Connected') : 'Not Connected'}</span>
       </div>
 
       <button className="no-drag orbit-btn p-1.5 relative" title="Notifications">

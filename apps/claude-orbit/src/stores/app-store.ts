@@ -18,6 +18,12 @@ interface AppState {
   claudePath: string;
   setClaudeInfo: (info: { found: boolean; path?: string; version?: string }) => void;
 
+  workspacePath: string;
+  gitBranch: string;
+  gitStatus: string[];
+  gitCommits: Array<{ hash: string; message: string; date: string; author: string }>;
+  gitRemoteUrl: string;
+
   sessions: SessionInfo[];
   activeSessionId: string | null;
   addSession: (session: SessionInfo) => void;
@@ -68,6 +74,12 @@ export const useAppStore = create<AppState>()((set) => ({
       claudeVersion: info.version || '',
       claudePath: info.path || '',
     }),
+
+  workspacePath: '~/workspace',
+  gitBranch: 'main',
+  gitStatus: [],
+  gitCommits: [],
+  gitRemoteUrl: '',
 
   sessions: [],
   activeSessionId: null,

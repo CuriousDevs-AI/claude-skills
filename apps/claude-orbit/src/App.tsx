@@ -6,21 +6,28 @@ import { MainWorkspace } from './components/layout/MainWorkspace';
 import { SettingsDrawer } from './components/settings/SettingsDrawer';
 import { useAppStore } from './stores/app-store';
 import { useSettingsStore } from './stores/settings-store';
+import { useLiveData } from './hooks/use-live-data';
 
 export function App() {
-  const { sidebarCollapsed, inspectorCollapsed, setClaudeInfo } = useAppStore();
+  const { sidebarCollapsed, inspectorCollapsed } = useAppStore();
   const { settings, settingsOpen } = useSettingsStore();
   const showInspector = settings.workspace.showInspector && !inspectorCollapsed;
 
+  const setPage = useAppStore((s) => s.setPage);
+
+  useLiveData();
+
   useEffect(() => {
-    if (window.electronAPI) {
-      window.electronAPI.invoke('claude:detect').then((result) => {
-        setClaudeInfo(result as { found: boolean; path?: string; version?: string });
-      });
-    } else {
-      setClaudeInfo({ found: true, version: 'Web Mode', path: '' });
-    }
-  }, [setClaudeInfo]);
+    const syncHash = () => {
+      const hash = window.location.hash.replace('#', '') as any;
+      if (hash && ['chat', 'agents', 'tools', 'files', 'git', 'activity', 'sessions'].includes(hash)) {
+        setPage(hash);
+      }
+    };
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, [setPage]);
 
   useEffect(() => {
     const root = document.documentElement;

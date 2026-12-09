@@ -6,6 +6,7 @@
   "main": "dist/electron/main.js",
   "scripts": {
     "dev": "vite",
+    "dev:api": "npx tsx server/api.ts",
     "dev:electron": "npm run build:electron && electron .",
     "build": "vite build",
     "build:electron": "tsc -p tsconfig.electron.json",
