@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+:root {
+  --co-bg: #0B0E10;
+  --co-surface: #111619;
+  --co-surface-2: #171E22;
+  --co-border: #29343A;
+  --co-text: #EDF3F2;
+  --co-text-2: #AAB8B7;
+  --co-text-muted: #82918F;
+  --co-accent: #27D7A0;
+  --co-info: #55C8E8;
+  --co-warning: #E8B45C;
+  --co-error: #F07178;
+  --co-success: #48D597;
+  --co-terminal-bg: #0A0D0F;
+  --co-header-bg: #0E1214;
+  --co-sidebar-bg: #0D1012;
+  --co-radius: 0px;
+  --co-font-mono: 'SF Mono', 'Fira Code', 'JetBrains Mono', 'Cascadia Code', monospace;
+  --co-font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --co-font-size: 13px;
+  --co-transition: 150ms ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--co-bg);
+  color: var(--co-text);
+  font-family: var(--co-font-sans);
+  font-size: var(--co-font-size);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--co-accent) 30%, transparent);
+  color: var(--co-text);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--co-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--co-text-muted);
+}
+
+input, textarea, select, button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  border-radius: var(--co-radius);
+}
+
+.orbit-panel {
+  background: var(--co-surface);
+  border: 1px solid var(--co-border);
+  border-radius: var(--co-radius);
+}
+
+.orbit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--co-surface-2);
+  border: 1px solid var(--co-border);
+  border-radius: var(--co-radius);
+  color: var(--co-text-2);
+  cursor: pointer;
+  font-size: 12px;
+  transition: all var(--co-transition);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.orbit-btn:hover {
+  background: var(--co-border);
+  color: var(--co-text);
+}
+
+.orbit-btn-primary {
+  background: var(--co-accent);
+  color: #0B0E10;
+  border-color: var(--co-accent);
+  font-weight: 600;
+}
+
+.orbit-btn-primary:hover {
+  background: color-mix(in srgb, var(--co-accent) 85%, white);
+  border-color: color-mix(in srgb, var(--co-accent) 85%, white);
+}
+
+.orbit-input {
+  padding: 6px 10px;
+  background: var(--co-bg);
+  border: 1px solid var(--co-border);
+  border-radius: var(--co-radius);
+  color: var(--co-text);
+  font-size: 12px;
+  outline: none;
+  transition: border-color var(--co-transition);
+}
+
+.orbit-input:focus {
+  border-color: var(--co-accent);
+}
+
+@keyframes orbit-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-pulse-slow {
+  animation: orbit-pulse 2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: orbit-spin 1.5s linear infinite;
+}
+
+.status-running { color: var(--co-accent); }
+.status-queued { color: var(--co-text-muted); }
+.status-waiting { color: var(--co-warning); }
+.status-completed { color: var(--co-success); }
+.status-failed { color: var(--co-error); }
+.status-cancelled { color: var(--co-text-muted); }
+
+.log-info { color: var(--co-text-2); }
+.log-warning { color: var(--co-warning); }
+.log-error { color: var(--co-error); }
+.log-debug { color: var(--co-text-muted); }
+
+.drag-region {
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}

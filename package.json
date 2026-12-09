@@ -1,0 +1,23 @@
+{
+  "name": "claude-orbit-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claude Orbit — Multi-Agent Command Center for Claude Code",
+  "workspaces": [
+    "apps/claude-orbit",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/claude-orbit",
+    "build": "npm run build -w packages/shared && npm run build -w packages/event-adapter && npm run build -w packages/design-system && npm run build -w apps/claude-orbit",
+    "test": "npm run test -w apps/claude-orbit",
+    "lint": "npm run lint -w apps/claude-orbit",
+    "typecheck": "npm run typecheck -w apps/claude-orbit",
+    "clean": "rm -rf node_modules apps/claude-orbit/node_modules apps/claude-orbit/dist apps/claude-orbit/out packages/*/dist"
+  },
+  "author": "CuriousDevs AI",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

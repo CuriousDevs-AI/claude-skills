@@ -1,0 +1,14 @@
+node_modules/
+dist/
+out/
+build/
+*.tsbuildinfo
+.env
+.env.local
+.DS_Store
+*.log
+coverage/
+.vite/
+*.swp
+*.swo
+*~
